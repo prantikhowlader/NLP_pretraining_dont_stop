@@ -1,0 +1,37 @@
+# Downstream task fine-tuning configuration
+# From Table 8 of "Don't Stop Pretraining" (Gururangan et al., 2020)
+#
+# Usage:
+#   python scripts/run_finetune.py \
+#     --model_name_or_path roberta-base \
+#     --task_name imdb \
+#     --output_dir ./output/finetune_imdb
+#
+# The paper uses the "ROBERTA_CLASSIFIER_SMALL" preset:
+
+model_name_or_path: "roberta-base"
+max_length: 512
+
+# Training schedule (paper Table 8 / Appendix)
+learning_rate: 0.00002             # 2e-5
+per_device_train_batch_size: 16
+per_device_eval_batch_size: 64
+num_train_epochs: 10
+weight_decay: 0.1
+warmup_ratio: 0.06
+max_grad_norm: 1.0
+
+# Classification head
+dropout: 0.1
+feedforward_width_multiplier: 1
+num_feedforward_layers: 1
+
+# Early stopping (paper: patience=3)
+patience: 3
+
+logging_steps: 50
+seed: 42
+fp16: false
+
+# Multi-seed evaluation (paper reports mean ± std over 5 seeds)
+# seeds: [1, 2, 3, 4, 5]

@@ -1,0 +1,35 @@
+# Task-Adaptive Pretraining (TAPT) configuration
+# From Table 9 of "Don't Stop Pretraining" (Gururangan et al., 2020)
+#
+# Usage:
+#   python scripts/run_tapt.py \
+#     --model_name_or_path roberta-base \
+#     --task_name imdb \
+#     --output_dir ./output/tapt_imdb
+#
+# TAPT is ~60x faster than DAPT (0.2K steps vs 12.5K steps typically)
+
+model_name_or_path: "roberta-base"
+max_length: 512
+mlm_probability: 0.15
+
+# Training schedule (paper Section 3.2)
+learning_rate: 0.0001
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 16    # effective batch size = 256
+num_train_epochs: 100              # Train for many epochs on small data
+warmup_ratio: 0.06                 # 6% warmup
+weight_decay: 0.01
+
+# Adam optimizer
+adam_beta1: 0.9
+adam_beta2: 0.98
+adam_epsilon: 1.0e-6
+
+# Per-document tokenization for task data
+line_by_line: true
+
+save_steps: 500
+logging_steps: 50
+seed: 42
+fp16: false
